@@ -546,7 +546,7 @@ document.getElementById('ph-ti').textContent=ti[i];});});})();
 </div>
 <div class="ess-ov" id="ess-ov" role="dialog" aria-modal="true" aria-labelledby="ess-t">
   <form class="ess" id="ess-form" novalidate>
-    <h3 id="ess-t">Essai gratuit 30 jours</h3>
+    <h3 id="ess-t">Essai gratuit <span id="e-jours">30</span> jours</h3>
     <p class="sub">Remplissez votre club : je le crée et je vous envoie votre accès par SMS.</p>
     <label for="e-club">Nom du club</label><input id="e-club" maxlength="80" required autocomplete="organization">
     <div class="row2">
@@ -572,6 +572,8 @@ document.getElementById('ph-ti').textContent=ti[i];});});})();
     <label for="e-nom">Votre nom</label><input id="e-nom" maxlength="60" required autocomplete="name">
     <label for="e-tel">Votre téléphone</label><input id="e-tel" type="tel" maxlength="20" required autocomplete="tel" placeholder="06 12 34 56 78">
     <label for="e-mail">E-mail (facultatif)</label><input id="e-mail" type="email" maxlength="100" autocomplete="email">
+    <label for="e-parrain">Code de parrainage <span style="font-weight:600;color:#6b7690">(facultatif)</span></label><input id="e-parrain" maxlength="11" autocapitalize="characters" autocomplete="off" placeholder="ex : ASMB-7K2Q">
+    <div id="e-parrain-ok" style="display:none;margin-top:6px;padding:9px 12px;border-radius:10px;font-size:13px;font-weight:700"></div>
     <input class="hp" id="e-site" tabindex="-1" autocomplete="off" aria-hidden="true">
     <div class="err" id="e-err"></div>
     <div class="act"><button type="button" class="no" id="e-annuler">Annuler</button><button type="submit" class="go" id="e-envoyer">Envoyer</button></div>
@@ -647,6 +649,27 @@ async function firestore(){
   fb={ db:fs.getFirestore(app), fs };
   return fb;
 }
+// Parrainage : un club déjà inscrit donne son code (lien ?parrain=CODE#essai) ;
+// le nouveau club a 45 jours d'essai au lieu de 30 (parrain_codes, lu en public).
+const RE_PARRAIN=/^[A-Z0-9]{2,6}-[A-HJ-NP-Z2-9]{4}$/;
+let parrainOk="";
+function parrainNet(v){ return String(v||"").toUpperCase().replace(/[^A-Z0-9-]/g,"").slice(0,11); }
+async function parrainVerif(){
+  const v=parrainNet($("e-parrain").value), z=$("e-parrain-ok");
+  parrainOk=""; $("e-jours").textContent="30";
+  if(!v){ z.style.display="none"; return; }
+  if(!RE_PARRAIN.test(v)){ z.style.display="none"; return; }
+  try{
+    const { db, fs } = await firestore();
+    const sn=await fs.getDoc(fs.doc(db,"parrain_codes",v));
+    if(parrainNet($("e-parrain").value)!==v) return;
+    z.style.display="block";
+    if(sn.exists()){ parrainOk=v; $("e-jours").textContent="45"; z.style.background="#e3f5ea"; z.style.color="#11743f"; z.textContent="✓ Parrainé par "+String(sn.data().nom||"un club")+" : 45 jours d'essai au lieu de 30."; }
+    else { z.style.background="#fdecea"; z.style.color="#b3261e"; z.textContent="Code inconnu : vérifiez-le auprès du club qui vous l'a donné."; }
+  }catch(e){ z.style.display="none"; parrainOk=v; }
+}
+$("e-parrain").addEventListener("input",()=>{ $("e-parrain").value=parrainNet($("e-parrain").value); clearTimeout(parrainVerif.t); parrainVerif.t=setTimeout(parrainVerif,350); });
+try{ const pq=new URLSearchParams(location.search).get("parrain"); if(pq){ $("e-parrain").value=parrainNet(pq); parrainVerif(); } }catch(e){}
 function erreur(t){ const e=$("e-err"); e.textContent=t; e.style.display=t?"block":"none"; }
 form.addEventListener("submit",async(e)=>{
   e.preventDefault(); erreur("");
@@ -668,7 +691,8 @@ form.addEventListener("submit",async(e)=>{
       licencies:Number.isFinite(nb)&&nb>=0&&nb<=5000?nb:0,
       couleur:choix[0]||null, couleur2:choix[1]||null,
       ...(Object.keys(liens).length?{liens}:{}),
-      nom, tel, email:$("e-mail").value.trim(), statut:"nouvelle", at:fs.serverTimestamp()
+      nom, tel, email:$("e-mail").value.trim(), statut:"nouvelle", at:fs.serverTimestamp(),
+      ...(parrainOk?{parrain:parrainOk}:{})
     });
     form.innerHTML='<div class="ok"><h3>C\'est bien reçu !</h3><p class="sub">Merci '+nom.replace(/[<>&"]/g,"").split(" ")[0]+', votre demande est arrivée jusqu\'à moi. Je prépare votre club et je vous écris par SMS dès qu\'il est prêt, sous 24 h maximum.</p><div class="act"><button type="button" class="go" id="e-fin">Fermer</button></div></div>';
     $("e-fin").onclick=fermer;
