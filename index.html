@@ -669,6 +669,10 @@ async function parrainVerif(){
   }catch(e){ z.style.display="none"; parrainOk=v; }
 }
 $("e-parrain").addEventListener("input",()=>{ $("e-parrain").value=parrainNet($("e-parrain").value); clearTimeout(parrainVerif.t); parrainVerif.t=setTimeout(parrainVerif,350); });
+// Origine de la visite (?src=tournoi, billet… : lien « Propulsé par General Manager » des pages publiques de l'appli),
+// gardée le temps de la visite et jointe à la demande d'essai.
+let srcVisite="";
+try{ const sq=String(new URLSearchParams(location.search).get("src")||"").toLowerCase(); if(/^[a-z0-9-]{1,20}$/.test(sq)) sessionStorage.setItem("gm_src",sq); srcVisite=sessionStorage.getItem("gm_src")||""; }catch(e){}
 try{ const pq=new URLSearchParams(location.search).get("parrain"); if(pq){ $("e-parrain").value=parrainNet(pq); parrainVerif(); } }catch(e){}
 function erreur(t){ const e=$("e-err"); e.textContent=t; e.style.display=t?"block":"none"; }
 form.addEventListener("submit",async(e)=>{
@@ -692,7 +696,8 @@ form.addEventListener("submit",async(e)=>{
       couleur:choix[0]||null, couleur2:choix[1]||null,
       ...(Object.keys(liens).length?{liens}:{}),
       nom, tel, email:$("e-mail").value.trim(), statut:"nouvelle", at:fs.serverTimestamp(),
-      ...(parrainOk?{parrain:parrainOk}:{})
+      ...(parrainOk?{parrain:parrainOk}:{}),
+      ...(srcVisite?{src:srcVisite}:{})
     });
     form.innerHTML='<div class="ok"><h3>C\'est bien reçu !</h3><p class="sub">Merci '+nom.replace(/[<>&"]/g,"").split(" ")[0]+', votre demande est arrivée jusqu\'à moi. Je prépare votre club et je vous écris par SMS dès qu\'il est prêt, sous 24 h maximum.</p><div class="act"><button type="button" class="go" id="e-fin">Fermer</button></div></div>';
     $("e-fin").onclick=fermer;
