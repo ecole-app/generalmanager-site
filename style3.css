@@ -1,0 +1,108 @@
+/* Style 3.0 (même habillage que l'appli) : fond en dégradé marine, cartes en verre, boutons arrondis.
+   Chargé après le <style> de chaque page. */
+:root{--a:#27427f;--b:#152448;--c:#0a1022;--verre:rgba(255,255,255,.10);--txt2:rgba(255,255,255,.86);--or:#F2D57E;color-scheme:dark}
+html{background:var(--c)}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#fff;background:transparent}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(180deg,var(--a) 0%,var(--b) 45%,var(--c) 100%)}
+a{color:#fff}
+h1,h2,.price,.of-top h3,.ess h3,.of-new{font-family:inherit!important;letter-spacing:-.035em}
+h2{font-weight:800;font-size:40px;line-height:1.08;text-wrap:balance}
+h1{text-wrap:balance}
+.eyebrow,.dark .eyebrow,.eyebrow.gl{color:var(--or);letter-spacing:.02em;text-transform:none;font-size:15px;font-weight:700}
+.dark{background:transparent}
+
+/* Barre du haut */
+header{background:rgba(21,36,72,.82);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border-bottom:0}
+.logo span{font-family:inherit;font-size:17px;letter-spacing:-.02em}
+nav a{color:var(--txt2);border-radius:20px}
+nav a:hover{background:var(--verre);color:#fff}
+.badge{background:#fff;color:#16203f}
+.badge svg{stroke:#16203f}
+
+/* Boutons */
+.btn{border-radius:28px;min-height:54px;font-weight:700}
+.gold,.plan .btn,.plan.pro .btn{background:#fff;color:#16203f;border:0}
+.line,.plan:not(.pro) .btn{border:0;background:rgba(255,255,255,.17);color:#fff}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--or);outline-offset:3px}
+
+/* Haut de page */
+.hero h1{font-size:clamp(40px,6vw,68px);line-height:1.02;font-weight:800}
+.hero p{color:var(--txt2)}
+.small,.dark .small{color:rgba(255,255,255,.74)!important}
+
+/* Cartes */
+.card,.plan,.plan.pro,details,.contact,.navy{background:var(--verre);border:0;border-radius:26px;color:#fff}
+.card.navy{background:rgba(255,255,255,.2)}
+.card p,.navy p,.plan div.l,.plan.pro div.l,details p,.contact p{color:var(--txt2)}
+.navy h3{color:#fff}
+.mods{gap:12px}
+.mods .card{padding:20px 22px}
+.mods h3 svg{box-sizing:content-box;padding:10px;border-radius:50%;background:rgba(255,255,255,.15);stroke:#fff;flex:none}
+.tag,.pill{font-family:inherit;text-transform:none;letter-spacing:0;font-size:12.5px;background:var(--or);color:#2a2005}
+.plan.pro{background:rgba(255,255,255,.2)}
+.price{font-size:50px;font-weight:800;font-variant-numeric:tabular-nums}
+.price small,.plan.pro .price small{font-family:inherit;color:rgba(255,255,255,.78);letter-spacing:0}
+.pr-was,.pr-was small{color:#ffb3aa!important}
+.pr-off{font-family:inherit;color:#5a1410;background:#ffb3aa;border:0;border-radius:14px}
+.pr-new em{font-family:inherit;color:rgba(255,255,255,.8);letter-spacing:0;font-size:12.5px}
+summary{font-weight:700}
+summary::after{color:#fff}
+footer{background:rgba(0,0,0,.28);color:rgba(255,255,255,.78)}
+footer a{color:#fff}
+
+/* Couleurs écrites dans le texte des pages */
+main [style*="color:#3d4b66"],main [style*="color:#6b7280"],main [style*="color:#c9d3e8"],main [style*="color:#536178"]{color:var(--txt2)!important}
+main a[style*="color:#1A2E5A"]{color:#fff!important}
+
+/* Le téléphone de démonstration reprend l'affichage de l'appli */
+.phone{border:0;background:#05080f;box-shadow:0 30px 70px rgba(0,0,0,.45)}
+#ph{background:linear-gradient(180deg,#a3263a 0%,#5d1523 48%,#1d070c 100%);color:#fff}
+#ph .ph-h{background:none;text-align:left;padding:26px 16px 10px}
+#ph .ph-h small{font-size:9.5px;letter-spacing:0;opacity:.85;margin-bottom:3px}
+#ph .ph-h b{font-size:19px;letter-spacing:-.03em;text-transform:none;line-height:1.1}
+#ph .ph-t{background:rgba(0,0,0,.28);border:0;border-radius:16px;margin:2px 12px 6px;padding:3px;gap:0}
+#ph .ph-t span{flex:1;text-align:center;background:none;color:#fff;padding:5px 4px;font-size:8.5px}
+#ph .ph-t span.on{background:#fff;color:#16203f}
+#ph .ph-b{padding:6px 12px 62px;scrollbar-width:none}
+#ph .ph-c{background:rgba(255,255,255,.13);box-shadow:none;border-radius:16px;padding:11px 12px;font-size:10px;color:#fff!important}
+#ph .ph-c b{font-size:20px;letter-spacing:-.03em}
+#ph .ph-c em{color:rgba(255,255,255,.84);font-size:9px}
+#ph .ph-c [style*="#17803d"]{color:#8ff0c4!important}
+#ph .ph-k{color:rgba(255,255,255,.84);letter-spacing:.02em;font-size:8.5px;margin:8px 4px 5px}
+#ph .ph-r{border-color:rgba(255,255,255,.14);font-size:10px;padding:7px 0}
+#ph .ph-r i{background:rgba(143,240,196,.22);color:#b5f7da}
+#ph .ph-r i.l{background:rgba(255,179,170,.22);color:#ffd0ca}
+#ph .ph-r i.w{background:rgba(255,196,138,.24);color:#ffdcb8}
+#ph .ph-n{position:absolute;left:10px;right:10px;bottom:10px;padding:3px;border:0;border-radius:24px;background:rgba(40,14,20,.9)}
+#ph .ph-n button{color:rgba(255,255,255,.84);border-radius:21px;padding:7px 0 6px;letter-spacing:-.02em}
+#ph .ph-n button.on{color:#fff;background:rgba(255,255,255,.2);box-shadow:none}
+
+/* Fenêtres : offre et demande d'essai */
+.of,.ess{background:#1b2d58;color:#fff;border-radius:28px}
+.of-top{background:none;border:0;padding-bottom:4px}
+.of-tag{background:var(--or);text-transform:none;letter-spacing:0;font-size:13px}
+.of-new small,.of li,.of-fine,.of-later,.ess .sub,.ess .hint,.ess label{color:var(--txt2)}
+.of-was{color:#ffb3aa}.of-off{color:#5a1410;background:#ffb3aa;border:0}
+.of-until{background:rgba(242,213,126,.16);border:0}.of-until span{color:var(--or)}
+.ess input,.ess select,.ess .palbtn{border:0;border-radius:18px;background:rgba(255,255,255,.14);color:#fff}
+.ess select option{background:#fff;color:#16203f}
+.ess .palchev{color:#fff}
+.ess .pal button.on{border-color:#fff}
+.ess .act button{border-radius:26px;min-height:52px}
+.ess .go{background:#fff;color:#16203f}.ess .no{background:rgba(255,255,255,.17);color:#fff}
+.ess .err{color:#ffb3aa}
+@media (max-width:699px){.ess{border-radius:28px 28px 0 0}}
+@media (max-width:760px){
+  h2{font-size:31px}
+  section{padding:44px 0}
+  .hero{gap:36px}
+  nav{scrollbar-width:none}
+}
+/* Guides */
+.prose h2{color:#fff}.prose p{color:var(--txt2)}
+.panel{background:var(--verre);border:0;border-radius:28px}.panel h3{text-transform:none;letter-spacing:0;font-size:17px}.panel li{border-color:rgba(255,255,255,.14);color:#fff}.ck{stroke:var(--or)}
+.crumb{color:var(--txt2)}
+.ess input::placeholder{color:rgba(255,255,255,.62)}
+.ess label span,.ess label small{color:rgba(255,255,255,.74)!important}
+.of li svg,.of li svg path{stroke:#8ff0c4}
+@media (max-width:760px){.logo span{font-size:14.5px}.logo{gap:8px}.logo img{width:32px;height:32px}.hd{flex-wrap:wrap}.badge{background:rgba(255,255,255,.17);color:#fff}.badge svg{stroke:#fff}}
